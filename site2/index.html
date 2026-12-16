@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SFA_GROUP — Strategic Financial Accounting Group</title>
+<meta name="description" content="SFA_GROUP: Buxgalteriya, Moliya, Konsalting. Ariza qoldiring.">
+<meta name="theme-color" content="#05061a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 114 98'%3E%3Crect width='114' height='98' rx='18' fill='%232e2a8f'/%3E%3Cpath d='M18 52 L40 36 L50 44 L90 11 M72 11 L90 11 L90 29' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M28 70 L46 64 C52 62 58 62 64 64 L82 64 C88 64 88 73 82 73 L66 73 L100 68 C106 66 112 72 106 77 L80 90 C70 96 60 96 50 93 L28 86 Z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@property --a1{syntax:'<color>';inherits:true;initial-value:#4a46d8}
+@property --a2{syntax:'<color>';inherits:true;initial-value:#2e2a8f}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{
+  --a1:#4a46d8;--a2:#2e2a8f;
+  --bg:#05061a;--text:#eef0ff;--ice:#dfe2ff;--muted:#a9aed6;
+  --glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--err:#ff7b8a;--ok:#5ee6b0;
+  transition:--a1 .9s ease,--a2 .9s ease;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  min-height:100vh;min-height:100svh;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--text);background-color:var(--bg);
+  background-image:
+    radial-gradient(60vw 50vh at 12% 8%,color-mix(in srgb,var(--a1) 45%,transparent),transparent 70%),
+    radial-gradient(55vw 55vh at 92% 80%,color-mix(in srgb,var(--a2) 60%,transparent),transparent 70%),
+    radial-gradient(30vw 30vh at 60% 20%,color-mix(in srgb,var(--a1) 18%,transparent),transparent 70%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+#bgphoto{position:fixed;inset:-10%;z-index:0;background-size:cover;background-position:center;filter:blur(70px) saturate(1.5);opacity:0;transition:opacity .8s;pointer-events:none}
+#bgphoto.on{opacity:.75}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:1;display:block;pointer-events:none}
+.page{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:clamp(12px,2vw,24px) clamp(16px,3.5vw,48px) 20px}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ice)}
+.brand svg{width:44px;height:auto;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--a1) 70%,transparent))}
+.brand b{font-weight:800;letter-spacing:.04em;font-size:1.15rem;display:block;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:.68rem;margin-top:2px}
+.hright{display:flex;align-items:center;gap:12px}
+.lang{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lang button{border:0;background:transparent;color:var(--muted);font:600 .78rem 'Manrope',sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer;transition:.25s}
+.lang button:hover{color:var(--text)}
+.lang button[aria-pressed="true"]{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+
+/* ---------- always-glowing appeal button ---------- */
+.cta{
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:0;color:#fff;
+  padding:16px 30px;border-radius:999px;font:800 1.02rem 'Manrope',sans-serif;letter-spacing:.02em;
+  background:transparent;animation:halo 2.2s ease-in-out infinite;transition:transform .2s;
+}
+.cta::before{content:"";position:absolute;inset:-3px;border-radius:inherit;z-index:-2;
+  background:conic-gradient(from var(--ang),var(--a1),#fff,var(--a2),var(--a1));animation:spin 2.6s linear infinite}
+.cta::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 80%,#000),color-mix(in srgb,var(--a2) 90%,#000))}
+.cta:hover{transform:translateY(-2px) scale(1.03)}
+.cta svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.4s ease-in-out infinite}
+.cta.sm{padding:10px 18px;font-size:.84rem}
+@keyframes spin{to{--ang:360deg}}
+@keyframes halo{0%,100%{box-shadow:0 0 18px 0 color-mix(in srgb,var(--a1) 60%,transparent),0 0 46px 0 color-mix(in srgb,var(--a1) 30%,transparent)}
+  50%{box-shadow:0 0 30px 6px color-mix(in srgb,var(--a1) 85%,transparent),0 0 80px 12px color-mix(in srgb,var(--a1) 45%,transparent)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(22px,4vw,64px);align-items:center;padding:clamp(18px,4vh,44px) 0 clamp(14px,3vh,28px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:.74rem;font-weight:700;color:var(--ice);letter-spacing:.03em}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--a1);box-shadow:0 0 10px var(--a1)}
+h1{margin-top:16px;font-size:clamp(2.1rem,4.4vw,3.9rem);line-height:1.05;font-weight:800;letter-spacing:-.025em}
+h1 span{display:block;background:linear-gradient(100deg,#fff 0%,color-mix(in srgb,var(--a1) 55%,#fff) 60%,color-mix(in srgb,var(--a1) 85%,#fff) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:16px;max-width:32em;color:var(--muted);font-size:clamp(.95rem,1.2vw,1.08rem);line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:clamp(18px,3.2vh,30px)}
+.link{color:var(--ice);font-weight:700;font-size:.92rem;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:.2s}
+.link:hover{color:#fff;border-color:var(--a1)}
+.contacts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:clamp(16px,3vh,28px)}
+.contacts a{display:inline-flex;align-items:center;gap:9px;color:var(--ice);text-decoration:none;font-weight:600;font-size:.9rem;transition:.2s}
+.contacts a:hover{color:#fff;transform:translateY(-2px)}
+.contacts svg{width:18px;height:18px;fill:none;stroke:var(--a1);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:brightness(1.5)}
+
+/* ---------- dashboard ---------- */
+.dash{padding:clamp(14px,1.8vw,22px);border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:0 30px 80px rgba(2,3,20,.5),inset 0 1px 0 rgba(255,255,255,.16)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.dh h3{font-size:.95rem;font-weight:800;display:flex;align-items:center;gap:9px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(94,230,176,.7)}100%{box-shadow:0 0 0 12px rgba(94,230,176,0)}}
+.demo{font-size:.66rem;font-weight:700;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:3px 9px}
+.panel{border:1px solid var(--line);border-radius:16px;background:rgba(5,6,26,.35);padding:12px}
+.panel h4{font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:rgba(255,255,255,.08);stroke-width:1}
+.chart .line{fill:none;stroke:var(--a1);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .3s cubic-bezier(.3,.7,.2,1) forwards;filter:drop-shadow(0 0 6px var(--a1))}
+.chart .area{opacity:0;animation:fade 1s 1.2s forwards}
+.chart .dot{fill:#fff;filter:drop-shadow(0 0 8px var(--a1))}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+.row2{display:grid;grid-template-columns:1.2fr .8fr;gap:10px;margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:78px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--a1),color-mix(in srgb,var(--a2) 70%,#000));height:10%;transition:height 1.1s cubic-bezier(.3,.7,.2,1)}
+.donutwrap{display:flex;align-items:center;gap:10px}
+.donut{width:78px;height:78px;transform:rotate(-90deg);flex:none}
+.donut circle{fill:none;stroke-width:12}
+.donut .seg{transition:stroke-dasharray 1.6s cubic-bezier(.3,.7,.2,1)}
+.legend{font-size:.68rem;color:var(--muted);display:grid;gap:4px}
+.legend b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(5,6,26,.35)}
+.kpi strong{display:block;font-size:clamp(1.3rem,2.2vw,1.75rem);font-weight:800;letter-spacing:-.02em}
+.kpi span{font-size:.7rem;color:var(--muted)}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(14px,3vh,30px) 0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sh h2{font-size:clamp(1.3rem,2.3vw,1.8rem);font-weight:800;letter-spacing:-.01em}
+.sh p{color:var(--muted);font-size:.84rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scard{
+  --c:var(--a1);position:relative;text-align:left;cursor:pointer;color:inherit;font:inherit;overflow:hidden;
+  padding:22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.scard::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:90%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 55%,transparent),transparent);opacity:.55;transition:opacity .3s,transform .5s}
+.scard:hover,.scard:focus-visible{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 80%,#fff);box-shadow:0 20px 50px color-mix(in srgb,var(--c) 35%,transparent);outline:none}
+.scard:hover::before{opacity:1;transform:translateY(-12%)}
+.scard>*{position:relative}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 28%,transparent);border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
+.ico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.scard h3{margin-top:14px;font-size:1.25rem;font-weight:800}
+.scard p{margin-top:6px;color:var(--muted);font-size:.9rem;line-height:1.5}
+.more{margin-top:14px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem;color:#fff}
+.more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.scard:hover .more svg{transform:translateX(5px)}
+
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,3vw,40px)}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tp{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tp svg{width:24px;height:24px;fill:none;stroke:var(--a1);filter:brightness(1.6);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tp b{display:block;margin-top:8px;font-size:.95rem}
+.tp span{display:block;margin-top:4px;color:var(--muted);font-size:.8rem;line-height:1.5}
+.partners{display:flex;flex-wrap:wrap;gap:12px}
+.pcard{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:18px;border:1px solid var(--line);background:var(--glass);color:inherit;cursor:pointer;font:inherit;text-align:left;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-4px);border-color:var(--pc,var(--a1));box-shadow:0 14px 36px color-mix(in srgb,var(--pc,var(--a1)) 40%,transparent);outline:none}
+.pimg{width:54px;height:54px;border-radius:14px;background:#fff center/contain no-repeat;display:grid;place-items:center;font-weight:800;font-size:1.3rem;color:#fff;flex:none;overflow:hidden}
+.pcard b{display:block;font-size:.98rem}
+.pcard small{color:var(--muted);font-size:.72rem}
+.empty{color:var(--muted);font-size:.88rem}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#7e83b8;font-size:.76rem;padding-top:14px;border-top:1px solid var(--line);margin-top:8px}
+footer b{color:var(--muted);font-weight:600}
+
+/* ---------- layers: appeal modal + detail sheet ---------- */
+.layer{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(5,6,26,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;transition:opacity .3s;overflow-y:auto}
+.layer[hidden]{display:none}
+.layer.open{opacity:1}
+.box{position:relative;width:min(100%,460px);margin:auto;padding:clamp(20px,2.6vw,30px);border-radius:26px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(18,20,60,.92),rgba(8,9,32,.92));box-shadow:0 40px 100px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.16),0 0 80px color-mix(in srgb,var(--a1) 30%,transparent);
+  transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.layer.open .box{transform:none}
+.x{position:absolute;top:14px;right:14px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;transition:.2s}
+.x:hover{background:rgba(255,255,255,.18);transform:rotate(90deg)}
+.box h2.ft{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;padding-right:36px}
+.sub{color:var(--muted);font-size:.85rem;margin-top:4px;margin-bottom:12px}
+.field{margin-top:10px}
+label{display:block;font-size:.76rem;font-weight:700;color:var(--ice);letter-spacing:.03em;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(5,6,26,.6);color:var(--text);font:500 .95rem 'Manrope',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+textarea{resize:none;height:74px;line-height:1.45}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa0ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+select option{background:#0b0d2e;color:var(--text)}
+::placeholder{color:#6f74a8}
+input:focus,select:focus,textarea:focus{border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 30%,transparent);background:rgba(5,6,26,.8)}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--err);box-shadow:0 0 0 4px rgba(255,123,138,.12)}
+.err{min-height:1.05em;font-size:.74rem;color:var(--err);margin-top:4px;opacity:0;transform:translateY(-3px);transition:.2s}
+.field.bad .err{opacity:1;transform:none}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.send{position:relative;overflow:hidden;width:100%;margin-top:8px;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;font:800 1rem 'Manrope',sans-serif;color:#fff;letter-spacing:.02em;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 12px 30px color-mix(in srgb,var(--a1) 55%,transparent);transition:transform .2s,box-shadow .2s,filter .2s}
+.send::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s}
+.send:hover::after{left:130%}
+.send:hover{transform:translateY(-2px)}
+.send[disabled]{cursor:progress;filter:saturate(.7) brightness(.9)}
+.send .spin{display:none;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-3px;margin-right:8px}
+.send[disabled] .spin{display:inline-block}
+.status{min-height:1.2em;margin-top:10px;font-size:.82rem;text-align:center;color:var(--err)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.done{display:none;text-align:center;padding:18px 4px}
+.box.sent form{display:none}
+.box.sent .done{display:block}
+.done svg{width:84px;height:84px;margin:0 auto 10px;display:block}
+.done circle{fill:none;stroke:var(--ok);stroke-width:3;stroke-dasharray:170;stroke-dashoffset:170;animation:draw2 .8s .1s ease forwards}
+.done path{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw2 .5s .7s ease forwards}
+@keyframes draw2{to{stroke-dashoffset:0}}
+.done h3{font-size:1.5rem;font-weight:800}
+.done p{color:var(--muted);margin:8px 0 18px;line-height:1.5}
+.again{background:none;border:1px solid var(--line);color:var(--ice);padding:10px 18px;border-radius:12px;font:700 .85rem 'Manrope',sans-serif;cursor:pointer;transition:.2s}
+.again:hover{border-color:var(--a1);color:#fff}
+
+/* detail sheet */
+.sbox{width:min(100%,820px);min-height:min(420px,80vh);padding:clamp(24px,4vw,46px);overflow:hidden}
+.kicker{font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--a1);filter:brightness(1.6)}
+.sbox h2.big{margin-top:8px;font-size:clamp(2.2rem,6vw,4rem);line-height:1;font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(100deg,#fff,color-mix(in srgb,var(--a1) 50%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;max-width:75%}
+.tagline{margin-top:12px;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--ice);max-width:30em;line-height:1.45}
+.sbox ul{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px;max-width:34em}
+.sbox li{display:flex;gap:12px;align-items:flex-start;font-size:clamp(.95rem,1.5vw,1.08rem);line-height:1.45;opacity:0;transform:translateY(14px) scale(.98);animation:pop .55s cubic-bezier(.2,.9,.3,1.2) forwards}
+.sbox li::before{content:"";flex:none;width:9px;height:9px;margin-top:.5em;border-radius:50%;background:var(--a1);box-shadow:0 0 12px var(--a1)}
+@keyframes pop{to{opacity:1;transform:none}}
+.pinfo{margin-top:18px;max-width:34em;font-size:clamp(.98rem,1.5vw,1.1rem);line-height:1.6;color:var(--ice);white-space:pre-line}
+.pbig{display:flex;align-items:center;gap:18px;margin-top:6px}
+.pbig .pimg{width:88px;height:88px;border-radius:22px}
+.sbox .cta{margin-top:26px}
+.corner{position:absolute;top:18px;right:62px;width:clamp(96px,22vw,170px);height:auto;color:var(--a1);filter:brightness(1.5) drop-shadow(0 0 14px var(--a1));pointer-events:none}
+.corner svg{width:100%;height:auto;display:block;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fx *{transform-box:fill-box;transform-origin:center}
+/* corner animations */
+.ln{stroke-dasharray:70;stroke-dashoffset:70;animation:lnA 2.6s ease infinite}
+.ck{stroke-dasharray:30;stroke-dashoffset:30;animation:lnA 2.6s ease infinite}
+@keyframes lnA{0%{stroke-dashoffset:70}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-70}}
+.dg{fill:currentColor;stroke:none;font:800 16px 'Manrope',sans-serif;opacity:0;animation:flo 3s ease-in infinite}
+@keyframes flo{0%{opacity:0;transform:translateY(14px)}30%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+.rs{stroke-dasharray:1;stroke-dashoffset:1;animation:rsA 2.8s cubic-bezier(.3,.7,.2,1) infinite}
+@keyframes rsA{0%{stroke-dashoffset:1}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.bgb{fill:currentColor;stroke:none;opacity:.3;animation:bgA 2.8s ease-in-out infinite}
+@keyframes bgA{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.nd{fill:currentColor;stroke:none;animation:ndA 2.2s ease-in-out infinite}
+@keyframes ndA{0%,100%{transform:scale(.7)}50%{transform:scale(1.25)}}
+.nl{stroke-dasharray:6 6;animation:nlA 1.2s linear infinite}
+@keyframes nlA{to{stroke-dashoffset:-24}}
+.rg{animation:rgA 3s ease-out infinite;opacity:0}
+@keyframes rgA{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+
+/* entrance */
+.rise{opacity:0;transform:translateY(22px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:clamp(70px,16vw,150px)}
+  .duo{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .cards{grid-template-columns:1fr}
+  .brand small{display:none}
+  .cta.sm{padding:9px 14px;font-size:.78rem}
+  .trust{grid-template-columns:1fr}
+  .sbox h2.big{max-width:62%}
+}
+@media (prefers-reduced-motion:reduce){
+  .rise,.rv{animation:none;opacity:1;transform:none;transition:none}
+  .cta,.cta::before,.ln,.ck,.dg,.rs,.bgb,.nd,.nl,.rg{animation:none}
+  .cta::before{background:linear-gradient(135deg,var(--a1),var(--a2))}
+  .chart .line{animation:none;stroke-dashoffset:0}.chart .area{animation:none;opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="bgphoto" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="rise">
+    <a class="brand" href="#" aria-label="SFA_GROUP">
+      <svg viewBox="0 0 114 98" aria-hidden="true" fill="currentColor">
+        <path d="M18 52 L40 36 L50 44 L90 11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M72 11 L90 11 L90 29" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="4" y="62" width="20" height="26" rx="3" transform="rotate(-28 14 75)"/>
+        <path d="M28 70 L46 64 C52 62 58 62 64 64 L82 64 C88 64 88 73 82 73 L66 73 L100 68 C106 66 112 72 106 77 L80 90 C70 96 60 96 50 93 L28 86 Z"/>
+      </svg>
+      <span><b>SFA_GROUP</b><small>Strategic Financial Accounting Group</small></span>
+    </a>
+    <div class="hright">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="cta sm" type="button" data-open-appeal><span data-i18n="cta"></span></button>
+    </div>
+  </header>
+
+  <!-- HERO + DASHBOARD -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow rise d1"><i></i>Strategic Financial Accounting Group</span>
+      <h1 class="rise d2"><span data-i18n="h1a"></span><span data-i18n="h1b"></span></h1>
+      <p class="lead rise d3" data-i18n="lead"></p>
+      <div class="actions rise d3">
+        <button class="cta" type="button" data-open-appeal>
+          <span data-i18n="cta"></span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <a class="link" href="#services" data-i18n="cta2"></a>
+      </div>
+      <div class="contacts rise d4">
+        <a href="tel:+998774970262"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+998 77 497 02 62</a>
+        <a href="https://t.me/SFA_Group" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>@SFA_Group</a>
+        <a href="https://instagram.com/sfa__group" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>@sfa_group</a>
+      </div>
+    </div>
+
+    <div class="dash rise d3" aria-label="Dashboard">
+      <div class="dh">
+        <h3><span class="live"></span><span data-i18n="dTitle"></span></h3>
+        <span class="demo" id="demoBadge" data-i18n="dDemo"></span>
+      </div>
+      <div class="panel chart">
+        <h4 data-i18n="dChart"></h4>
+        <svg viewBox="0 0 420 140" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--a1)" stop-opacity=".5"/><stop offset="1" stop-color="var(--a1)" stop-opacity="0"/></linearGradient></defs>
+          <g><line class="grid" x1="0" x2="420" y1="20" y2="20"/><line class="grid" x1="0" x2="420" y1="60" y2="60"/><line class="grid" x1="0" x2="420" y1="100" y2="100"/></g>
+          <path id="areaP" class="area" fill="url(#ar)" d=""/>
+          <path id="lineP" class="line" pathLength="1" d=""/>
+          <circle class="dot" r="5"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" calcMode="linear"><mpath href="#lineP"/></animateMotion></circle>
+        </svg>
+      </div>
+      <div class="row2">
+        <div class="panel"><h4 data-i18n="dBars"></h4><div class="bars" id="bars"></div></div>
+        <div class="panel"><h4 data-i18n="dSplit"></h4>
+          <div class="donutwrap">
+            <svg class="donut" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="38" stroke="rgba(255,255,255,.08)"/>
+              <circle class="seg" id="sg1" cx="50" cy="50" r="38" stroke="var(--a1)" stroke-dasharray="0 239" stroke-dashoffset="0"/>
+              <circle class="seg" id="sg2" cx="50" cy="50" r="38" stroke="var(--a2)" stroke-dasharray="0 239" stroke-dashoffset="-107"/>
+              <circle class="seg" id="sg3" cx="50" cy="50" r="38" stroke="#fff" stroke-dasharray="0 239" stroke-dashoffset="-179"/>
+            </svg>
+            <div class="legend">
+              <div><b style="background:var(--a1)"></b><span data-i18n="s1"></span></div>
+              <div><b style="background:var(--a2)"></b><span data-i18n="s2"></span></div>
+              <div><b style="background:#fff"></b><span data-i18n="s3"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><strong><span class="count" data-to="120">0</span>+</strong><span data-i18n="k1"></span></div>
+        <div class="kpi"><strong><span class="count" data-to="5">0</span>+</strong><span data-i18n="k2"></span></div>
+        <div class="kpi"><strong><span class="count" data-to="350">0</span>+</strong><span data-i18n="k3"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="block" id="services">
+    <div class="sh rv"><h2 data-i18n="svTitle"></h2><p data-i18n="svHint"></p></div>
+    <div class="cards">
+      <button class="scard rv" type="button" data-svc="acc" style="--c:#3b82f6">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3"/></svg></div>
+        <h3 data-i18n="svc.acc.t"></h3><p data-i18n="svc.acc.s"></p>
+        <span class="more"><span data-i18n="more"></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="scard rv" type="button" data-svc="fin" style="--c:#10b981;transition-delay:.08s">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <h3 data-i18n="svc.fin.t"></h3><p data-i18n="svc.fin.s"></p>
+        <span class="more"><span data-i18n="more"></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="scard rv" type="button" data-svc="con" style="--c:#a855f7;transition-delay:.16s">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l4 3.5M18 7l-4 3.5M6 17l4-3.5M18 17l-4-3.5"/></svg></div>
+        <h3 data-i18n="svc.con.t"></h3><p data-i18n="svc.con.s"></p>
+        <span class="more"><span data-i18n="more"></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SAFETY + PARTNERS -->
+  <section class="block duo">
+    <div class="rv">
+      <div class="sh"><h2 data-i18n="trTitle"></h2></div>
+      <div class="trust">
+        <div class="tp"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b data-i18n="tr1t"></b><span data-i18n="tr1d"></span></div>
+        <div class="tp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><b data-i18n="tr2t"></b><span data-i18n="tr2d"></span></div>
+        <div class="tp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b data-i18n="tr3t"></b><span data-i18n="tr3d"></span></div>
+        <div class="tp"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b data-i18n="tr4t"></b><span data-i18n="tr4d"></span></div>
+      </div>
+    </div>
+    <div class="rv" style="transition-delay:.1s">
+      <div class="sh"><h2 data-i18n="pTitle"></h2><p data-i18n="pHint"></p></div>
+      <div class="partners" id="partners"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr"></span> <b>SFA_GROUP</b></span>
+    <span><span data-i18n="director"></span>: <b>Zafar Mahmudov Xojiakbarovich</b></span>
+    <span>Programmer: <b>Zufarjon Xojiakbarov Zafarovich</b></span>
+  </footer>
+</div>
+
+<!-- APPEAL MODAL -->
+<div class="layer" id="modal" hidden>
+  <div class="box" id="card" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <form id="form" novalidate autocomplete="on">
+      <h2 class="ft" id="formTitle" data-i18n="formTitle"></h2>
+      <p class="sub" data-i18n="formSub"></p>
+      <div class="field" data-f="name"><label for="name" data-i18n="fName"></label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="60" data-i18n-ph="phName"><div class="err" data-err="name"></div></div>
+      <div class="field" data-f="phone"><label for="phone" data-i18n="fPhone"></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"><div class="err" data-err="phone"></div></div>
+      <div class="field" data-f="email"><label for="email" data-i18n="fEmail"></label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="name@gmail.com"><div class="err" data-err="email"></div></div>
+      <div class="field" data-f="purpose"><label for="purpose" data-i18n="fPurpose"></label>
+        <select id="purpose" name="purpose">
+          <option value="" data-i18n="optSelect"></option>
+          <option value="accounting" data-i18n="o1"></option>
+          <option value="finance" data-i18n="o2"></option>
+          <option value="consulting" data-i18n="o3"></option>
+          <option value="other" data-i18n="o4"></option>
+        </select><div class="err" data-err="purpose"></div></div>
+      <div class="field" data-f="message"><label for="message" data-i18n="fMsg"></label>
+        <textarea id="message" name="message" maxlength="1000" data-i18n-ph="msgPh"></textarea><div class="err" data-err="message"></div></div>
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="send" id="send" type="submit"><span class="spin"></span><span id="sendTxt" data-i18n="send"></span></button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+    <div class="done" id="done">
+      <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="27"/><path d="M30 43l9 9 16-18"/></svg>
+      <h3 data-i18n="okT"></h3><p data-i18n="okP"></p>
+      <button class="again" id="again" type="button" data-i18n="again"></button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL SHEET (services + partners) -->
+<div class="layer" id="sheet" hidden>
+  <div class="box sbox" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="corner fx" id="corner" aria-hidden="true"></div>
+    <p class="kicker" id="sheetK"></p>
+    <h2 class="big" id="sheetT"></h2>
+    <div id="sheetBody"></div>
+    <button class="cta" type="button" id="sheetCta"><span data-i18n="cta"></span>
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* =============== SETTINGS =============== */
+var API_URL = '/api/appeal';
+var PARTNERS_URL = '/api/partners';
+// Dashboard numbers are SAMPLE values. Replace with your real figures (or set DEMO_DATA=false to hide the "sample" badge).
+var DEMO_DATA = true;
+var KPI = [120, 5, 350];
+
+/* =============== TEXTS =============== */
+var T = {
+uz:{
+ cta:'Ariza qoldirish', cta2:'Xizmatlar',
+ h1a:'Biznesingiz moliyasi', h1b:'ishonchli qo‘llarda',
+ lead:'Buxgalteriya, moliya va konsalting — bir joyda. Ariza qoldiring, biz tez orada siz bilan bog‘lanamiz.',
+ s1:'Buxgalteriya', s2:'Moliya', s3:'Konsalting',
+ dTitle:'Moliyaviy ko‘rsatkichlar', dDemo:'Namuna ma’lumotlar', dChart:'Daromad dinamikasi', dBars:'Haftalik faollik', dSplit:'Xizmatlar ulushi',
+ k1:'Mijozlar', k2:'Yillik tajriba', k3:'Tayyorlangan hisobotlar',
+ svTitle:'Xizmatlarimiz', svHint:'Batafsil ko‘rish uchun kartani bosing', more:'Batafsil',
+ svc:{
+  acc:{t:'Buxgalteriya', s:'Hisob yuritish, hisobotlar, soliqlar.', tag:'Hisobingiz tartibda — biznesingiz xotirjam.',
+   b:['Hisob yuritish va birlamchi hujjatlar','Soliq va statistika hisobotlarini tayyorlash va topshirish','Ish haqi va kadrlar hisobi','Hisobni tiklash va auditga tayyorlash']},
+  fin:{t:'Moliya', s:'Tahlil, byudjet, pul oqimi.', tag:'Aniq raqamlar orqali o‘sish yo‘li.',
+   b:['Moliyaviy tahlil va hisobotlar','Byudjetlashtirish va pul oqimini rejalashtirish','Xarajatlarni optimallashtirish','Investitsiya va kredit uchun hujjatlar tayyorlash']},
+  con:{t:'Konsalting', s:'Biznes va soliq bo‘yicha maslahat.', tag:'To‘g‘ri qaror — to‘g‘ri vaqtda.',
+   b:['Biznesni ochish va ro‘yxatdan o‘tkazish bo‘yicha maslahat','Soliq rejalashtirish','Moliyaviy strategiya','Boshqaruv qarorlarini qo‘llab-quvvatlash']}
+ },
+ trTitle:'Xavfsiz va ishonchli ish',
+ tr1t:'Maxfiylik', tr1d:'Mijoz ma’lumotlari uchinchi shaxslarga berilmaydi.',
+ tr2t:'Aniqlik', tr2d:'Hujjatlar va hisob-kitoblar e’tibor bilan tekshiriladi.',
+ tr3t:'Muddatlar', tr3d:'Hisobotlar belgilangan muddatda topshiriladi.',
+ tr4t:'Qonuniylik', tr4d:'Ish O‘zbekiston qonunchiligiga muvofiq olib boriladi.',
+ pTitle:'Hamkorlarimiz', pHint:'Batafsil uchun bosing', pEmpty:'Hamkorlar tez orada qo‘shiladi.', partner:'Hamkor',
+ formTitle:'Ariza qoldiring', formSub:'Odatda bir ish kuni ichida javob beramiz.',
+ fName:'Ismingiz', phName:'Ism va familiya', fPhone:'Telefon', fEmail:'Email', fPurpose:'Murojaat maqsadi',
+ optSelect:'Tanlang...', o1:'Buxgalteriya xizmati', o2:'Moliyaviy tahlil', o3:'Konsalting', o4:'Boshqa',
+ fMsg:'Xabar (ixtiyoriy)', msgPh:'Qisqacha yozing...', send:'Yuborish', sending:'Yuborilmoqda...',
+ eName:'Ismingizni to‘g‘ri kiriting (faqat harflar)', ePhone:'Telefon raqami: +998 XX XXX XX XX',
+ eEmail:'Email manzili noto‘g‘ri', ePurpose:'Murojaat maqsadini tanlang', eMsg:'Xabar 1000 belgidan oshmasin',
+ fail:'Yuborib bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring.', rate:'Juda ko‘p urinish. Keyinroq urinib ko‘ring.',
+ okT:'Rahmat!', okP:'Arizangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz.', again:'Yana ariza yuborish', director:'Direktor'
+},
+ru:{
+ cta:'Оставить заявку', cta2:'Услуги',
+ h1a:'Финансы вашего бизнеса', h1b:'в надёжных руках',
+ lead:'Бухгалтерия, финансы и консалтинг в одном месте. Оставьте заявку — мы скоро свяжемся с вами.',
+ s1:'Бухгалтерия', s2:'Финансы', s3:'Консалтинг',
+ dTitle:'Финансовые показатели', dDemo:'Пример данных', dChart:'Динамика дохода', dBars:'Активность за неделю', dSplit:'Доля услуг',
+ k1:'Клиенты', k2:'Лет опыта', k3:'Подготовленных отчётов',
+ svTitle:'Наши услуги', svHint:'Нажмите на карточку, чтобы узнать больше', more:'Подробнее',
+ svc:{
+  acc:{t:'Бухгалтерия', s:'Учёт, отчётность, налоги.', tag:'Порядок в учёте — спокойствие в бизнесе.',
+   b:['Ведение учёта и первичных документов','Подготовка и сдача налоговой и статистической отчётности','Расчёт зарплаты и кадровый учёт','Восстановление учёта и подготовка к аудиту']},
+  fin:{t:'Финансы', s:'Анализ, бюджет, денежные потоки.', tag:'Рост через понятные цифры.',
+   b:['Финансовый анализ и отчёты','Бюджетирование и планирование денежных потоков','Оптимизация расходов','Подготовка документов для инвестиций и кредитов']},
+  con:{t:'Консалтинг', s:'Консультации по бизнесу и налогам.', tag:'Верное решение — в нужный момент.',
+   b:['Консультации по открытию и регистрации бизнеса','Налоговое планирование','Финансовая стратегия','Поддержка управленческих решений']}
+ },
+ trTitle:'Безопасная и надёжная работа',
+ tr1t:'Конфиденциальность', tr1d:'Данные клиентов не передаются третьим лицам.',
+ tr2t:'Точность', tr2d:'Документы и расчёты тщательно проверяются.',
+ tr3t:'Сроки', tr3d:'Отчётность сдаётся в установленные сроки.',
+ tr4t:'Законность', tr4d:'Работа ведётся в соответствии с законодательством Узбекистана.',
+ pTitle:'Наши партнёры', pHint:'Нажмите, чтобы узнать больше', pEmpty:'Партнёры скоро появятся.', partner:'Партнёр',
+ formTitle:'Оставить заявку', formSub:'Обычно отвечаем в течение рабочего дня.',
+ fName:'Ваше имя', phName:'Имя и фамилия', fPhone:'Телефон', fEmail:'Email', fPurpose:'Цель обращения',
+ optSelect:'Выберите...', o1:'Бухгалтерское обслуживание', o2:'Финансовый анализ', o3:'Консалтинг', o4:'Другое',
+ fMsg:'Сообщение (необязательно)', msgPh:'Кратко опишите задачу...', send:'Отправить', sending:'Отправка...',
+ eName:'Введите имя (только буквы)', ePhone:'Номер телефона: +998 XX XXX XX XX',
+ eEmail:'Некорректный email', ePurpose:'Выберите цель обращения', eMsg:'Не более 1000 символов',
+ fail:'Не удалось отправить. Попробуйте чуть позже.', rate:'Слишком много попыток. Попробуйте позже.',
+ okT:'Спасибо!', okP:'Заявка принята. Мы скоро свяжемся с вами.', again:'Отправить ещё одну', director:'Директор'
+},
+en:{
+ cta:'Make an appeal', cta2:'Services',
+ h1a:'Your business finances', h1b:'in safe hands',
+ lead:'Accounting, finance and consulting in one place. Make an appeal and we will get back to you shortly.',
+ s1:'Accounting', s2:'Finance', s3:'Consulting',
+ dTitle:'Financial indicators', dDemo:'Sample data', dChart:'Revenue trend', dBars:'Weekly activity', dSplit:'Service split',
+ k1:'Clients', k2:'Years of experience', k3:'Reports prepared',
+ svTitle:'Our services', svHint:'Tap a card to learn more', more:'Details',
+ svc:{
+  acc:{t:'Accounting', s:'Bookkeeping, reporting, taxes.', tag:'Your books in order, your mind at ease.',
+   b:['Bookkeeping and primary documents','Preparing and filing tax and statistical reports','Payroll and HR records','Accounting restoration and audit preparation']},
+  fin:{t:'Finance', s:'Analysis, budgets, cash flow.', tag:'Growth through clear numbers.',
+   b:['Financial analysis and reports','Budgeting and cash-flow planning','Cost optimization','Documents for investment and loans']},
+  con:{t:'Consulting', s:'Business and tax advice.', tag:'The right decision at the right time.',
+   b:['Advice on setting up and registering a business','Tax planning','Financial strategy','Support for management decisions']}
+ },
+ trTitle:'Safe and reliable work',
+ tr1t:'Confidentiality', tr1d:'Client data is never shared with third parties.',
+ tr2t:'Accuracy', tr2d:'Documents and calculations are carefully checked.',
+ tr3t:'Deadlines', tr3d:'Reports are filed on time.',
+ tr4t:'Compliance', tr4d:'Work follows the legislation of Uzbekistan.',
+ pTitle:'Our partners', pHint:'Tap for details', pEmpty:'Partners will appear soon.', partner:'Partner',
+ formTitle:'Make an appeal', formSub:'We usually reply within one business day.',
+ fName:'Your name', phName:'First and last name', fPhone:'Phone', fEmail:'Email', fPurpose:'Purpose of appeal',
+ optSelect:'Select...', o1:'Accounting services', o2:'Financial analysis', o3:'Consulting', o4:'Other',
+ fMsg:'Message (optional)', msgPh:'Briefly describe your request...', send:'Send appeal', sending:'Sending...',
+ eName:'Enter your name (letters only)', ePhone:'Phone number: +998 XX XXX XX XX',
+ eEmail:'Invalid email address', ePurpose:'Select the purpose of your appeal', eMsg:'Message must be under 1000 characters',
+ fail:'Could not send. Please try again in a moment.', rate:'Too many attempts. Please try again later.',
+ okT:'Thank you!', okP:'Your appeal has been received. We will contact you soon.', again:'Send another', director:'Director'
+}};
+
+var SVC = {
+  acc:{a1:'#3b82f6', a2:'#1d4ed8', purpose:'accounting', fx:'acc'},
+  fin:{a1:'#10b981', a2:'#047857', purpose:'finance',    fx:'fin'},
+  con:{a1:'#a855f7', a2:'#6d28d9', purpose:'consulting', fx:'con'}
+};
+var DEFAULT_THEME = {a1:'#4a46d8', a2:'#2e2a8f'};
+
+/* small corner animations */
+var FX = {
+ acc:'<svg viewBox="0 0 160 160"><rect x="26" y="14" width="108" height="132" rx="12" opacity=".6"/>'+
+  [44,76,108].map(function(y,i){return '<line class="ln" style="animation-delay:'+(i*.35)+'s" x1="44" x2="102" y1="'+y+'" y2="'+y+'"/><path class="ck" style="animation-delay:'+(i*.35+.2)+'s" d="M108 '+(y-2)+' l6 6 l12 -13"/>';}).join('')+
+  '<text class="dg" x="40" y="136" style="animation-delay:0s">+1</text><text class="dg" x="76" y="136" style="animation-delay:1s">0</text><text class="dg" x="104" y="136" style="animation-delay:2s">9</text></svg>',
+ fin:'<svg viewBox="0 0 160 160">'+
+  [0,1,2,3,4].map(function(i){var h=[40,62,50,86,110][i];return '<rect class="bgb" style="animation-delay:'+(i*.25)+'s;transform-origin:50% 100%" x="'+(20+i*28)+'" y="'+(140-h)+'" width="16" height="'+h+'" rx="3"/>';}).join('')+
+  '<path class="rs" pathLength="1" d="M16 128 L48 96 L78 108 L110 60 L144 24"/><path class="rs" pathLength="1" d="M122 22 L144 24 L142 46"/></svg>',
+ con:'<svg viewBox="0 0 160 160">'+
+  [[34,36],[126,36],[34,124],[126,124]].map(function(p,i){return '<line class="nl" x1="80" y1="80" x2="'+p[0]+'" y2="'+p[1]+'"/><circle class="nd" style="animation-delay:'+(i*.4)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="9"/>';}).join('')+
+  '<circle class="nd" cx="80" cy="80" r="15"/></svg>',
+ par:'<svg viewBox="0 0 160 160"><circle class="rg" cx="80" cy="80" r="70"/><circle class="rg" style="animation-delay:1s" cx="80" cy="80" r="70"/><circle class="rg" style="animation-delay:2s" cx="80" cy="80" r="70"/>'+
+  '<path class="rs" pathLength="1" d="M80 52 l8 18 20 2 -15 13 5 20 -18 -10 -18 10 5 -20 -15 -13 20 -2z"/></svg>'
+};
+
+/* =============== i18n =============== */
+var lang = 'uz';
+function path(o, p){ return p.split('.').reduce(function(a,k){ return a && a[k]; }, o); }
+function detectLang(){
+  var s = null; try { s = localStorage.getItem('sfa_lang'); } catch(e){}
+  if (s && T[s]) return s;
+  var n = (navigator.language || 'uz').slice(0,2).toLowerCase();
+  return T[n] ? n : 'uz';
+}
+function applyLang(l){
+  lang = l; var d = T[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ var v = path(d, el.getAttribute('data-i18n')); if (v != null) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ el.placeholder = d[el.getAttribute('data-i18n-ph')]; });
+  document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+  try { localStorage.setItem('sfa_lang', l); } catch(e){}
+  Object.keys(shownErrors).forEach(function(k){ setError(k, shownErrors[k]); });
+  document.getElementById('demoBadge').style.display = DEMO_DATA ? '' : 'none';
+  if (current) renderSheet(current);
+  renderPartners();
+}
+
+/* =============== layers (modal / sheet) =============== */
+var openLayer = null, lastFocus = null, current = null;
+function showLayer(el){
+  lastFocus = document.activeElement;
+  el.hidden = false;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('open'); }); });
+  document.body.style.overflow = 'hidden';
+  openLayer = el;
+}
+function hideLayer(el){
+  el.classList.remove('open');
+  setTimeout(function(){ if (!el.classList.contains('open')) el.hidden = true; }, 320);
+  document.body.style.overflow = '';
+  if (openLayer === el) openLayer = null;
+}
+function closeCurrent(){
+  if (!openLayer) return;
+  var el = openLayer; hideLayer(el);
+  current = null; resetTheme();
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+}
+document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', closeCurrent); });
+['modal','sheet'].forEach(function(id){
+  document.getElementById(id).addEventListener('mousedown', function(e){ if (e.target === this) closeCurrent(); });
+});
+document.addEventListener('keydown', function(e){
+  if (!openLayer) return;
+  if (e.key === 'Escape'){ closeCurrent(); return; }
+  if (e.key === 'Tab'){ // keep focus inside the open dialog
+    var f = openLayer.querySelectorAll('button:not([disabled]),input:not([tabindex="-1"]),select,textarea,a[href]');
+    f = Array.prototype.filter.call(f, function(n){ return n.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* =============== theme (page colours) =============== */
+function setTheme(a1, a2){
+  var r = document.documentElement.style;
+  r.setProperty('--a1', a1); r.setProperty('--a2', a2);
+  if (window.__sceneTheme) window.__sceneTheme(a1, a2);
+}
+function resetTheme(){
+  setTheme(DEFAULT_THEME.a1, DEFAULT_THEME.a2);
+  document.getElementById('bgphoto').classList.remove('on');
+}
+
+/* =============== service + partner sheet =============== */
+var sheet = document.getElementById('sheet');
+function renderSheet(c){
+  var d = T[lang];
+  var kick = document.getElementById('sheetK'), title = document.getElementById('sheetT'), body = document.getElementById('sheetBody');
+  var corner = document.getElementById('corner');
+  body.innerHTML = '';
+  if (c.type === 'svc'){
+    var s = d.svc[c.key];
+    kick.textContent = 'SFA_GROUP';
+    title.textContent = s.t;
+    var p = document.createElement('p'); p.className = 'tagline'; p.textContent = s.tag; body.appendChild(p);
+    var ul = document.createElement('ul');
+    s.b.forEach(function(t, i){ var li = document.createElement('li'); li.textContent = t; li.style.animationDelay = (.25 + i*.12) + 's'; ul.appendChild(li); });
+    body.appendChild(ul);
+    corner.innerHTML = FX[SVC[c.key].fx];
+  } else {
+    var pr = c.partner;
+    kick.textContent = d.partner;
+    title.textContent = pr.name;
+    var row = document.createElement('div'); row.className = 'pbig';
+    row.appendChild(makeImg(pr));
+    body.appendChild(row);
+    if (pr.info){ var i = document.createElement('p'); i.className = 'pinfo'; i.textContent = pr.info; body.appendChild(i); }
+    corner.innerHTML = FX.par;
+  }
+}
+function openService(key){
+  current = {type:'svc', key:key};
+  setTheme(SVC[key].a1, SVC[key].a2);
+  document.getElementById('bgphoto').classList.remove('on');
+  renderSheet(current);
+  sheet.dataset.purpose = SVC[key].purpose;
+  showLayer(sheet);
+  setTimeout(function(){ var x = sheet.querySelector('.x'); if (x) x.focus(); }, 60);
+}
+function openPartner(pr){
+  current = {type:'par', partner:pr};
+  var col = pr.color || DEFAULT_THEME.a1;
+  setTheme(col, shade(col, .45));
+  var bg = document.getElementById('bgphoto');
+  if (pr.image){ bg.style.backgroundImage = 'url("' + pr.image + '")'; bg.classList.add('on'); } else { bg.classList.remove('on'); }
+  renderSheet(current);
+  sheet.dataset.purpose = '';
+  showLayer(sheet);
+  setTimeout(function(){ var x = sheet.querySelector('.x'); if (x) x.focus(); }, 60);
+}
+document.querySelectorAll('.scard').forEach(function(c){ c.addEventListener('click', function(){ openService(c.dataset.svc); }); });
+document.getElementById('sheetCta').addEventListener('click', function(){
+  var p = sheet.dataset.purpose || '';
+  hideLayer(sheet); // keep the current theme while the form is open
+  openAppeal(p, true);
+});
+
+/* colour helpers */
+function hex2rgb(h){ h = h.replace('#',''); if (h.length === 3) h = h.split('').map(function(x){return x+x;}).join(''); var n = parseInt(h,16); return [n>>16&255, n>>8&255, n&255]; }
+function rgb2hex(r,g,b){ return '#' + [r,g,b].map(function(v){ v = Math.max(0,Math.min(255,Math.round(v))); return (v<16?'0':'') + v.toString(16); }).join(''); }
+function shade(hex, k){ var c = hex2rgb(hex); return rgb2hex(c[0]*k, c[1]*k, c[2]*k); }
+function hsl2hex(h,s,l){ s/=100; l/=100; var a = s*Math.min(l,1-l); function f(n){ var k=(n+h/30)%12; return l - a*Math.max(-1,Math.min(k-3,Math.min(9-k,1))); } return rgb2hex(f(0)*255,f(8)*255,f(4)*255); }
+function hashHue(s){ var h = 0; for (var i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) % 360; return h; }
+
+/* pull the main colour out of a partner photo (same-origin image) */
+function extractColor(src){
+  return new Promise(function(resolve){
+    var im = new Image();
+    im.onload = function(){
+      try {
+        var S = 48, c = document.createElement('canvas'); c.width = c.height = S;
+        var x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(im, 0, 0, S, S);
+        var d = x.getImageData(0, 0, S, S).data, B = {};
+        for (var i = 0; i < d.length; i += 4){
+          if (d[i+3] < 200) continue;
+          var r = d[i], g = d[i+1], b = d[i+2], mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+          var v = mx/255, s = mx ? (mx-mn)/mx : 0;
+          if (s < .28 || v < .25) continue;
+          var h;
+          if (mx === mn) h = 0; else if (mx === r) h = ((g-b)/(mx-mn) + 6) % 6; else if (mx === g) h = (b-r)/(mx-mn) + 2; else h = (r-g)/(mx-mn) + 4;
+          var k = Math.floor(h*2) % 12, w = s*v;
+          var q = B[k] || (B[k] = {w:0,r:0,g:0,b:0});
+          q.w += w; q.r += r*w; q.g += g*w; q.b += b*w;
+        }
+        var best = null; Object.keys(B).forEach(function(k){ if (!best || B[k].w > best.w) best = B[k]; });
+        if (best && best.w > 0) return resolve(rgb2hex(best.r/best.w, best.g/best.w, best.b/best.w));
+      } catch(e){}
+      resolve(null);
+    };
+    im.onerror = function(){ resolve(null); };
+    im.src = src;
+  });
+}
+
+/* =============== partners (from the partners folder) =============== */
+var partnersData = [];
+function makeImg(pr){
+  var d = document.createElement('div'); d.className = 'pimg';
+  if (pr.image){ d.style.backgroundImage = 'url("' + pr.image + '")'; d.setAttribute('role','img'); d.setAttribute('aria-label', pr.name); }
+  else { d.textContent = (pr.name || '?').trim().charAt(0).toUpperCase(); d.style.background = pr.color || DEFAULT_THEME.a1; }
+  return d;
+}
+function renderPartners(){
+  var box = document.getElementById('partners'); box.innerHTML = '';
+  if (!partnersData.length){ var e = document.createElement('p'); e.className = 'empty'; e.textContent = T[lang].pEmpty; box.appendChild(e); return; }
+  partnersData.forEach(function(pr){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pcard';
+    if (pr.color) b.style.setProperty('--pc', pr.color);
+    b.appendChild(makeImg(pr));
+    var t = document.createElement('span'); var n = document.createElement('b'); n.textContent = pr.name;
+    var s = document.createElement('small'); s.textContent = T[lang].partner; t.appendChild(n); t.appendChild(s); b.appendChild(t);
+    b.addEventListener('click', function(){ openPartner(pr); });
+    box.appendChild(b);
+  });
+}
+function loadPartners(){
+  fetch(PARTNERS_URL, {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {partners:[]}; })
+  .catch(function(){ return {partners:[]}; })
+  .then(function(j){
+    partnersData = (j.partners || []).map(function(p){ p.color = hsl2hex(hashHue(p.name || p.id || 'x'), 70, 55); return p; });
+    renderPartners();
+    partnersData.forEach(function(p){
+      if (!p.image) return;
+      extractColor(p.image).then(function(col){ if (col){ p.color = col; renderPartners(); } });
+    });
+  });
+}
+
+/* =============== appeal form =============== */
+var form = document.getElementById('form'), card = document.getElementById('card'), modal = document.getElementById('modal');
+var sendBtn = document.getElementById('send'), sendTxt = document.getElementById('sendTxt'), statusEl = document.getElementById('status');
+var shownErrors = {};
+var ERR_KEY = {name:'eName', phone:'ePhone', email:'eEmail', purpose:'ePurpose', message:'eMsg'};
+
+function setError(field, key){
+  var wrap = form.querySelector('[data-f="'+field+'"]'), box = form.querySelector('[data-err="'+field+'"]');
+  if (key){ shownErrors[field] = key; wrap.classList.add('bad'); box.textContent = T[lang][key]; }
+  else { delete shownErrors[field]; wrap.classList.remove('bad'); box.textContent = ''; }
+}
+var NAME_RE  = /^\p{L}+(?:[ '’ʻʼ‘`.\-]\p{L}+)*$/u;
+var EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
+var PHONE_RE = /^998[2-9]\d{8}$/;
+var CHECK = {
+  name: function(v){ v = v.trim().replace(/\s+/g,' '); return (v.length>=2 && v.length<=60 && NAME_RE.test(v)) ? '' : 'eName'; },
+  phone: function(v){ return PHONE_RE.test('998' + v.replace(/\D/g,'').replace(/^998/,'')) ? '' : 'ePhone'; },
+  email: function(v){ v = v.trim(); return (v.length<=100 && EMAIL_RE.test(v)) ? '' : 'eEmail'; },
+  purpose: function(v){ return v ? '' : 'ePurpose'; },
+  message: function(v){ return v.length<=1000 ? '' : 'eMsg'; }
+};
+function validateField(f){ var key = CHECK[f](form.elements[f].value); setError(f, key || null); return !key; }
+
+var phone = document.getElementById('phone');
+function formatPhone(raw){
+  var d = raw.replace(/\D/g,''); if (d.indexOf('998') === 0) d = d.slice(3); d = d.slice(0,9);
+  return '+998 ' + [d.slice(0,2), d.slice(2,5), d.slice(5,7), d.slice(7,9)].filter(Boolean).join(' ');
+}
+phone.addEventListener('focus', function(){ if (!phone.value) phone.value = '+998 '; });
+phone.addEventListener('input', function(){ phone.value = formatPhone(phone.value); if (shownErrors.phone) validateField('phone'); });
+phone.addEventListener('blur', function(){ if (phone.value.replace(/\D/g,'') === '998') phone.value = ''; if (phone.value) validateField('phone'); });
+['name','email','purpose','message'].forEach(function(f){
+  var el = form.elements[f];
+  el.addEventListener('blur', function(){ if (el.value || shownErrors[f]) validateField(f); });
+  el.addEventListener('input', function(){ if (shownErrors[f]) validateField(f); });
+});
+form.elements.purpose.addEventListener('change', function(){ validateField('purpose'); });
+
+var openedAt = performance.now();
+function openAppeal(purpose, keepTheme){
+  card.classList.remove('sent'); statusEl.textContent = '';
+  if (purpose) { form.elements.purpose.value = purpose; setError('purpose', null); }
+  openedAt = performance.now();
+  showLayer(modal);
+  setTimeout(function(){ form.elements.name.focus(); }, 120);
+}
+document.querySelectorAll('[data-open-appeal]').forEach(function(b){ b.addEventListener('click', function(){ openAppeal(''); }); });
+
+form.addEventListener('submit', function(e){
+  e.preventDefault(); statusEl.textContent = '';
+  var ok = true, firstBad = null;
+  Object.keys(CHECK).forEach(function(f){ if (!validateField(f)){ ok = false; if (!firstBad) firstBad = f; } });
+  if (!ok){ form.elements[firstBad].focus(); return; }
+  var payload = {
+    name: form.elements.name.value.trim().replace(/\s+/g,' '),
+    phone: '+998' + phone.value.replace(/\D/g,'').replace(/^998/,''),
+    email: form.elements.email.value.trim(),
+    purpose: form.elements.purpose.value,
+    message: form.elements.message.value.trim(),
+    website: form.elements.website.value,
+    t: Math.round(performance.now() - openedAt)
+  };
+  sendBtn.disabled = true; sendTxt.textContent = T[lang].sending;
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 15000);
+  fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined})
+  .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {status:r.status, body:j}; }); })
+  .then(function(res){
+    if (res.body && res.body.ok){ card.classList.add('sent'); form.reset(); shownErrors = {}; return; }
+    if (res.status === 422 && res.body.fields){ Object.keys(res.body.fields).forEach(function(f){ setError(f, ERR_KEY[f]); }); return; }
+    statusEl.textContent = res.status === 429 ? T[lang].rate : T[lang].fail;
+  })
+  .catch(function(){ statusEl.textContent = T[lang].fail; })
+  .then(function(){ clearTimeout(timer); sendBtn.disabled = false; sendTxt.textContent = T[lang].send; });
+});
+document.getElementById('again').addEventListener('click', function(){ card.classList.remove('sent'); form.elements.name.focus(); });
+document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ applyLang(b.dataset.lang); }); });
+
+/* =============== dashboard animation =============== */
+(function(){
+  var pts = [18,30,24,44,38,58,52,76,70,92,88,112]; // 0..130 rising trend
+  var W = 420, H = 140, step = W/(pts.length-1);
+  var xy = pts.map(function(v,i){ return [i*step, H - 14 - v]; });
+  var dd = 'M' + xy[0][0] + ' ' + xy[0][1];
+  for (var i = 1; i < xy.length; i++){
+    var p = xy[i-1], c = xy[i], mx = (p[0]+c[0])/2;
+    dd += ' C' + mx + ' ' + p[1] + ' ' + mx + ' ' + c[1] + ' ' + c[0] + ' ' + c[1];
+  }
+  document.getElementById('lineP').setAttribute('d', dd);
+  document.getElementById('areaP').setAttribute('d', dd + ' L' + W + ' ' + H + ' L0 ' + H + ' Z');
+
+  var bars = document.getElementById('bars'), vals = [40,65,50,80,60,90,70];
+  vals.forEach(function(){ bars.appendChild(document.createElement('i')); });
+  function paintBars(){ Array.prototype.forEach.call(bars.children, function(b,i){ b.style.height = vals[i] + '%'; }); }
+  setTimeout(paintBars, 250);
+  setInterval(function(){ vals = vals.map(function(v){ return Math.max(25, Math.min(100, v + (Math.random()*36 - 18))); }); paintBars(); }, 2200);
+
+  var C = 2*Math.PI*38, parts = [.45,.30,.25], off = 0;
+  setTimeout(function(){
+    parts.forEach(function(p,i){
+      var s = document.getElementById('sg'+(i+1)), len = p*C - 3;
+      s.setAttribute('stroke-dasharray', len + ' ' + (C-len)); s.setAttribute('stroke-dashoffset', -off); off += p*C;
+    });
+  }, 350);
+
+  document.querySelectorAll('.count').forEach(function(el, idx){
+    var to = KPI[idx] != null ? KPI[idx] : +el.dataset.to, t0 = null;
+    function tick(ts){ if (!t0) t0 = ts; var k = Math.min(1, (ts - t0)/1500); el.textContent = Math.round(to * (1 - Math.pow(1-k,3))); if (k < 1) requestAnimationFrame(tick); }
+    setTimeout(function(){ requestAnimationFrame(tick); }, 500);
+  });
+})();
+
+/* =============== reveal on scroll (quick, no long scrolling needed) =============== */
+(function(){
+  var els = document.querySelectorAll('.rv');
+  function showAll(){ els.forEach(function(e){ e.classList.add('in'); }); }
+  if (!('IntersectionObserver' in window)) return showAll();
+  var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {rootMargin:'0px 0px 12% 0px', threshold:.01});
+  els.forEach(function(e){ io.observe(e); });
+  setTimeout(showAll, 2500); // safety net
+})();
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+applyLang(detectLang());
+loadPartners();
+
+/* =============== 3D background (Three.js) =============== */
+(function(){
+  if (!window.THREE) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas:document.getElementById('bg'), antialias:true, alpha:true, powerPreference:'high-performance'}); } catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100); camera.position.set(0, 0, 12);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  var key = new THREE.PointLight(0x8f95ff, 2.2, 60); key.position.set(-6, 5, 7); scene.add(key);
+  var warm = new THREE.PointLight(0xffd9a0, 1.2, 60); warm.position.set(7, -4, 6); scene.add(warm);
+  var dir = new THREE.DirectionalLight(0xffffff, 0.6); dir.position.set(2, 4, 6); scene.add(dir);
+  var root = new THREE.Group(); scene.add(root);
+
+  var diamond = new THREE.Group(); root.add(diamond);
+  var octa = new THREE.OctahedronGeometry(1.7, 0);
+  var solidMat = new THREE.MeshStandardMaterial({color:0x3b37c4, metalness:.5, roughness:.25, transparent:true, opacity:.34, flatShading:true, side:THREE.DoubleSide});
+  var wireMat = new THREE.LineBasicMaterial({color:0xaab0ff, transparent:true, opacity:.9});
+  diamond.add(new THREE.Mesh(octa, solidMat)); diamond.add(new THREE.LineSegments(new THREE.EdgesGeometry(octa), wireMat));
+  diamond.scale.set(1.55, 1.1, .7);
+  var inner = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.0, 0)), new THREE.LineBasicMaterial({color:0xffffff, transparent:true, opacity:.5}));
+  inner.scale.set(1.55, 1.1, .7); root.add(inner);
+  var ringMat = new THREE.MeshBasicMaterial({color:0x9aa0ff, transparent:true, opacity:.5});
+  var ring = new THREE.Mesh(new THREE.TorusGeometry(3.3, .018, 8, 160), ringMat); ring.rotation.x = Math.PI/2.6; root.add(ring);
+  var ring2Mat = new THREE.MeshBasicMaterial({color:0x6c71ff, transparent:true, opacity:.32});
+  var ring2 = new THREE.Mesh(new THREE.TorusGeometry(4.1, .012, 8, 160), ring2Mat); ring2.rotation.set(Math.PI/2.1, .5, 0); root.add(ring2);
+
+  var bars = [], barGroup = new THREE.Group(); barGroup.position.set(0, -3.1, 0); root.add(barGroup);
+  for (var i = 0; i < 6; i++){
+    var m = new THREE.Mesh(new THREE.BoxGeometry(.34, 1, .34), new THREE.MeshStandardMaterial({color:0x4a46d8, metalness:.35, roughness:.35, emissive:0x1a1860}));
+    m.position.x = (i - 2.5) * .55; barGroup.add(m); bars.push(m);
+  }
+  var coins = [], coinGeo = new THREE.CylinderGeometry(.5, .5, .09, 48);
+  var coinMats = [new THREE.MeshStandardMaterial({color:0xf5c46b, metalness:.5, roughness:.3, emissive:0x3a2606}), new THREE.MeshStandardMaterial({color:0x8f95ff, metalness:.5, roughness:.3, emissive:0x15135a})];
+  [[-5.6,2.4,-1],[5.4,2.9,-2],[-4.2,-2.6,1],[4.6,-1.8,1.5],[-6.6,-.2,-3],[6.7,.6,-3],[1.8,3.8,-1.5],[-2.2,3.3,-2]].forEach(function(p, i){
+    var g = new THREE.Group(), c = new THREE.Mesh(coinGeo, coinMats[i % 2]); c.rotation.x = Math.PI/2; g.add(c);
+    g.position.set(p[0], p[1], p[2]); g.userData = {y:p[1], s:.5 + (i%4)*.15, o:i*1.3}; root.add(g); coins.push(g);
+  });
+  var N = 260, pos = new Float32Array(N*3);
+  for (var k = 0; k < N; k++){ pos[k*3] = (Math.random()-.5)*20; pos[k*3+1] = (Math.random()-.5)*12; pos[k*3+2] = (Math.random()-.5)*8; }
+  var pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  scene.add(new THREE.Points(pg, new THREE.PointsMaterial({color:0xc4c8ff, size:.05, transparent:true, opacity:.7, depthWrite:false})));
+
+  /* theme: colours ease toward the chosen service / partner colour */
+  var curA = new THREE.Color(0x4a46d8), curB = new THREE.Color(0x2e2a8f), tgtA = curA.clone(), tgtB = curB.clone();
+  window.__sceneTheme = function(a, b){ tgtA.set(a); tgtB.set(b); };
+
+  var mx = 0, my = 0, tx = 0, ty = 0, sy = 0, baseX = 0, baseY = 0;
+  addEventListener('pointermove', function(e){ tx = e.clientX/innerWidth - .5; ty = e.clientY/innerHeight - .5; }, {passive:true});
+  addEventListener('scroll', function(){ sy = window.scrollY; }, {passive:true});
+  function resize(){
+    var w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
+    if (w/h > 1.1){ baseX = -1.6; baseY = .2; root.scale.setScalar(.95); } else { baseX = 0; baseY = 3.3; root.scale.setScalar(.7); }
+  }
+  addEventListener('resize', resize); resize();
+
+  var clock = new THREE.Clock(), rafId = 0, tmp = new THREE.Color();
+  function frame(){
+    var t = clock.getElapsedTime();
+    mx += (tx - mx)*.05; my += (ty - my)*.05;
+    curA.lerp(tgtA, .05); curB.lerp(tgtB, .05);
+    solidMat.color.copy(curB).lerp(curA, .35);
+    wireMat.color.copy(curA).lerp(tmp.set(0xffffff), .45);
+    ringMat.color.copy(curA); ring2Mat.color.copy(curB).lerp(curA, .4);
+    key.color.copy(curA);
+    bars.forEach(function(b, i){
+      var h = (.7 + i*.3) * (.8 + .2*Math.sin(t*1.1 + i*.8)); b.scale.y = h; b.position.y = h/2;
+      b.material.color.copy(curA).offsetHSL(i*.008, 0, i*.03 - .06);
+    });
+    diamond.rotation.y = t*.35; diamond.rotation.x = Math.sin(t*.4)*.18;
+    inner.rotation.y = -t*.5; inner.rotation.z = t*.2; ring.rotation.z = t*.12; ring2.rotation.z = -t*.09;
+    coins.forEach(function(c){ var d = c.userData; c.position.y = d.y + Math.sin(t*d.s + d.o)*.35; c.rotation.y = t*(.8 + d.s); c.rotation.z = Math.sin(t*.5 + d.o)*.3; });
+    var a = pg.attributes.position.array;
+    for (var j = 0; j < N; j++){ a[j*3+1] += .004; if (a[j*3+1] > 6) a[j*3+1] = -6; }
+    pg.attributes.position.needsUpdate = true;
+    root.position.x = baseX; root.position.y = baseY + Math.min(sy, 900)*.004;
+    camera.position.x = mx*1.2; camera.position.y = -my*.8; camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+    if (!reduce) rafId = requestAnimationFrame(frame);
+  }
+  frame();
+  document.addEventListener('visibilitychange', function(){
+    if (reduce) return;
+    if (document.hidden) cancelAnimationFrame(rafId); else { clock.getDelta(); frame(); }
+  });
+})();
+</script>
+</body>
+</html>
